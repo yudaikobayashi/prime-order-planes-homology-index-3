@@ -1,0 +1,11 @@
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+*.exe
+code/missing-slopes-search
+__pycache__/

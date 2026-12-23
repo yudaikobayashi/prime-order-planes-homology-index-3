@@ -1,0 +1,6 @@
+p=5 e=4 total sols=3 linear=3 expected_linear=3 nodes=12 truncated_a=0
+p=13 e=4 total sols=9 linear=9 expected_linear=9 nodes=294 truncated_a=0
+p=17 e=4 total sols=12 linear=12 expected_linear=12 nodes=1796 truncated_a=0
+p=29 e=4 total sols=21 linear=21 expected_linear=21 nodes=70819 truncated_a=0
+p=37 e=4 total sols=27 linear=27 expected_linear=27 nodes=741735 truncated_a=0
+p=41 e=4 total sols=30 linear=30 expected_linear=30 nodes=2666540 truncated_a=0

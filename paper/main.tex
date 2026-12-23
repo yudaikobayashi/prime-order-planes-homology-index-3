@@ -1,0 +1,147 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in,top=0.8in,bottom=0.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\AG}{\mathrm{AG}}
+\newcommand{\id}{\mathrm{id}}
+
+\title{Planes of prime order with a transitivity and a homology group of index three}
+\author{Yudai Kobayashi}
+\date{}
+\begin{document}
+\begin{abstract}
+Let $\Pi$ be a projective plane of prime order $p$ which is $(P,\ell)$-transitive for an incident point--line pair $(P,\ell)$, and let $H$ be a group of homologies with centre $P$ and axis $B\not\ni P$. If $|H|=p-1$ or $|H|=(p-1)/2$, then $\Pi$ is Desarguesian, by results of Ostrom and of Evans. We show that the same holds if $|H|=(p-1)/3$. The proof combines Gács's theorem on the number of directions determined by $p$ points of $\AG(2,p)$ with the Lovász--Schrijver characterization and a character sum estimate. In terms of functions: if $p\equiv1\pmod 3$, $C$ is the subgroup of index $3$ in $\F_p^*$, and $x\mapsto f(x)-cx$ is a permutation of $\F_p$ for every $c\in C\cup\{0\}$, then $f$ is affine.
+\end{abstract}
+\maketitle
+\noindent\textit{Most derivations and programs were made by AI (Claude, Anthropic) under the author's direction. Not peer reviewed.}
+
+\section{Results}
+
+Let $\Pi$ be a projective plane of order $n$. A collineation fixing every point of a line $\ell$ (the axis) and every line through a point $P$ (the centre) is an \emph{elation} if $P\in\ell$ and a \emph{homology} if $P\notin\ell$. The plane is $(P,\ell)$-transitive if its $(P,\ell)$-elations form a group of order $n$.
+
+\begin{theorem}\label{thm:plane}
+Let $\Pi$ be a projective plane of prime order $p$, and let $P\in\ell$ be such that $\Pi$ is $(P,\ell)$-transitive. Let $B$ be a line with $P\notin B$, and let $H$ be a group of homologies with centre $P$ and axis $B$. If $|H|\ge(p-1)/3$, then $\Pi$ is Desarguesian.
+\end{theorem}
+
+Since $|H|$ divides $p-1$ (see \S\ref{sec:plane}), the hypothesis means $|H|\in\{p-1,\frac{p-1}2,\frac{p-1}3\}$. The case $|H|=p-1$ goes back to Ostrom~\cite[Theorem~9]{Os57}; the case $|H|=(p-1)/2$ is due to Evans~\cite{Ev89}, and was reproved with Rédei's theorem by Pott~\cite{Po93}. The new case is $|H|=(p-1)/3$, $p\equiv1\pmod3$. As the conclusion is self-dual, Theorem~\ref{thm:plane} also holds in the dual form: \emph{if $\Pi$ is $(Q,m)$-transitive and has a group of homologies with axis $m$ and centre $R\notin m$ of order at least $(p-1)/3$, then $\Pi$ is Desarguesian}; in the affine plane $\Pi\setminus m$ these are translations in one direction and dilatations with centre $R$.
+
+Theorem~\ref{thm:plane} follows from a statement about a single function. For $f\colon\F_p\to\F_p$ write $f-c\,\id$ for the map $x\mapsto f(x)-cx$.
+
+\begin{theorem}\label{thm:function}
+Let $p\equiv1\pmod3$ be prime and let $C$ be the subgroup of index $3$ in $\F_p^*$. If $f-c\,\id$ is a permutation of $\F_p$ for every $c\in C\cup\{0\}$, then $f(x)=ax+b$ for some $a,b\in\F_p$.
+\end{theorem}
+
+For the subgroups of index $1$ and $2$ the analogue is the theorem of Rédei and Megyesi (Theorem~\ref{thm:directions}(a)); for index $3$ the step beyond Gács's theorem is to exclude the Lovász--Schrijver example. For index $6$ the analogue of Theorem~\ref{thm:function} is false: an exhaustive search finds non-affine $f$ for $p=13$ and $p=19$ (Remark~\ref{rem:computation}).
+
+An \emph{orthomorphism} of $\F_p$ is a permutation $\theta$ such that $\theta-\id$ is also a permutation; two orthomorphisms $\theta,\theta'$ are \emph{orthogonal} if $\theta-\theta'$ is a permutation~\cite{Ev92,Ev18}. The maps $x\mapsto cx$, $c\ne0,1$, are the \emph{linear} orthomorphisms, and the \emph{quadratic} ones are $x\mapsto ax$ on the nonzero squares, $x\mapsto bx$ on the non-squares, $0\mapsto0$~\cite{Ev92}.
+
+\begin{corollary}\label{cor:ortho}
+Let $p\equiv1\pmod3$ be prime and let $\theta$ be an orthomorphism of $\F_p$ that is orthogonal to at least $(p-4)/3$ linear orthomorphisms. Then $\theta(x)=ax+b$, or $\theta(x)=\psi(x-u)+v$ for a quadratic orthomorphism $\psi$ and some $u,v\in\F_p$.
+\end{corollary}
+
+Equivalently, any other orthomorphism is orthogonal to at most $(p-7)/3$ linear ones. Fear and Wanless~\cite[Theorem~10]{FW17} show that a near-linear cyclotomic orthomorphism of least index $3$ is orthogonal to exactly $(p-10)/3$ linear orthomorphisms, and such orthomorphisms exist for every prime $p\equiv1\pmod 3$, $p\ge13$~\cite[Theorem~1]{FW17}. So the bound in Corollary~\ref{cor:ortho} is within one of best possible.
+
+\section{Directions}
+
+A set $U$ of points of $\AG(2,p)=\F_p^2$ \emph{determines} the direction (slope) $m\in\F_p\cup\{\infty\}$ if some two points of $U$ span a line of slope $m$. If $U=\{(x,f(x))\}$ is the graph of a function, then $\infty$ is not determined, and $m\in\F_p$ is not determined if and only if $f-m\,\id$ is a permutation. We write $\eta$ for the quadratic character of $\F_p$ ($\eta(0)=0$) and $Q$ for the set of nonzero squares.
+
+\begin{theorem}\label{thm:directions}
+Let $p$ be an odd prime and let $U\subseteq\AG(2,p)$ have $p$ points and determine $N$ directions.
+\begin{enumerate}
+\item[(a)] \textup{(Rédei and Megyesi~\cite{Re70})} Either $U$ is a line, or $N\ge(p+3)/2$.
+\item[(b)] \textup{(Lovász and Schrijver~\cite{LS81})} If $N=(p+3)/2$, then $U$ is affinely equivalent to the graph of $x\mapsto x^{(p+1)/2}=x\,\eta(x)$.
+\item[(c)] \textup{(Gács~\cite{Ga03})} If $N>(p+3)/2$ and $p\equiv1\pmod3$, then $N\ge\frac{2(p-1)}3+1$.
+\end{enumerate}
+\end{theorem}
+
+On (c): the abstract of~\cite{Ga03} states that the number of determined directions cannot lie between $\frac{p+5}2$ and $2\frac{p-1}{3}$. Gács, Lovász and Szőnyi~\cite[Result~1.2(ii)]{GLS08} and De~Beule's survey~\cite[Theorem~2.4]{DB14}, which quotes~\cite[Theorem~1.3]{Ga03}, give it as $N\ge\lceil 2\frac{p-1}{3}\rceil+1$ for all primes $p$ and all $U$ other than lines and the example in (b). For $p\equiv1\pmod3$, the only case used here, all these forms say the same. We have checked the statement through these sources, not through the full text of~\cite{Ga03}. The value $\frac{2(p-1)}3+2$ is attained by an example of Megyesi~\cite{DB14}.
+
+\begin{lemma}\label{lem:ls}
+Let $p\ge5$ be prime and let $U$ be affinely equivalent to the graph of $g(x)=x\,\eta(x)$.
+\begin{enumerate}
+\item[(a)] The set of directions not determined by $U$ is $\rho^{-1}(Q)$ for some $\rho\in\PGL(2,p)$, acting on $\F_p\cup\{\infty\}$.
+\item[(b)] If $U$ is the graph of a function $f$, then $f(x)=\psi(x-u)+v$ with $u,v\in\F_p$ and $\psi(x)=ax$ on one coset of $Q$ in $\F_p^*$, $\psi(x)=bx$ on the other, $\psi(0)=0$, where $a\ne b$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For $x\ne y$ the slope $(g(x)-g(y))/(x-y)$ is $1$ if $\eta(x),\eta(y)\in\{0,1\}$, it is $-1$ if $\eta(x),\eta(y)\in\{0,-1\}$, and if $\eta(x)=1$, $\eta(y)=-1$ it is $(x+y)/(x-y)=\mu(y/x)$ with $\mu(z)=(1+z)/(1-z)$, where $y/x$ runs over the non-squares. Since $\mu(0)=1$ and $\mu(\infty)=-1$, the graph determines $\mu\big((\F_p^*\setminus Q)\cup\{0,\infty\}\big)$, and the directions it does not determine form $\mu(Q)$ ($\mu$ is a bijection of $\F_p\cup\{\infty\}$). An affine map with linear part $\left(\begin{smallmatrix}\alpha&\beta\\ \gamma&\delta\end{smallmatrix}\right)$ sends lines of slope $m$ to lines of slope $\nu(m)=(\gamma+\delta m)/(\alpha+\beta m)$, $\nu\in\PGL(2,p)$. Take $\rho=(\nu\mu)^{-1}$.
+
+(b) Write $U=w+M\{(x,g(x))\}$ with $M$ invertible. Then $U-w=\{0\}\cup Q v_1\cup(\F_p^*\setminus Q)v_2$ with $v_1=M(1,1)^{\mathsf T}$, $v_2=M(1,-1)^{\mathsf T}$ linearly independent. As $U$ is a graph and $|Q|\ge2$, $v_1=(s_1,as_1)$, $v_2=(s_2,bs_2)$ with $s_1s_2\ne0$, $a\ne b$, and the cosets $s_1Q$ and $s_2(\F_p^*\setminus Q)$ are disjoint, so they are the two cosets of $Q$. Hence $U-w$ is the graph of $\psi$ as stated.
+\end{proof}
+
+\begin{lemma}\label{lem:weil}
+Let $p\equiv1\pmod3$ be prime and $C$ the subgroup of index $3$ in $\F_p^*$. No $\rho\in\PGL(2,p)$ satisfies $\rho(C\cup\{0,\infty\})\subseteq Q$.
+\end{lemma}
+
+\begin{proof}
+Suppose $\rho(z)=(az+b)/(cz+d)$, $ad-bc\ne0$, is such a map. Since $\rho(0)=b/d$ and $\rho(\infty)=a/c$ lie in $Q$, the four numbers $a,b,c,d$ are nonzero and $\eta(bd)=\eta(ac)=1$. Since $C=\{w^3:w\in\F_p^*\}$, every $w\in\F_p^*$ satisfies $\eta\big((aw^3+b)(cw^3+d)\big)=\eta(\rho(w^3))=1$. With $F(w)=(aw^3+b)(cw^3+d)$ and $\eta(F(0))=\eta(bd)=1$ we get
+\[\sum_{w\in\F_p}\eta(F(w))=p.\]
+The polynomial $F$ has degree $6$ and no repeated root: $aw^3+b$ and $cw^3+d$ are separable because $p\ne3$ and $b,d\ne0$, and a common root would give $-b/a=-d/c$, i.e.\ $ad=bc$. By Weil's bound in the form~\cite[Theorem~5.41]{LN97}, $|\sum_w\eta(F(w))|\le5\sqrt p$. Hence $p\le5\sqrt p$, i.e.\ $p\le25$, leaving $p\in\{7,13,19\}$. For these primes an exhaustive search over $\PGL(2,p)$ finds no such $\rho$ (\texttt{code/moebius-check.py}; it finds none for any $p\le109$ either). For $p=7$ one can also count: $|C\cup\{0,\infty\}|=4>3=|Q|$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:function}}
+
+Let $h=|C|=(p-1)/3$. Translating, we may assume $f(0)=0$; let $U$ be the graph of $f$. By hypothesis $U$ determines neither $\infty$ nor any direction in $C\cup\{0\}$, so it determines
+\[N\le p+1-(h+2)=\tfrac{2(p-1)}3\]
+directions. If $U$ is not a line, Theorem~\ref{thm:directions}(a),(c) give $N=(p+3)/2$ (which needs $p\ge13$), and then by Theorem~\ref{thm:directions}(b) and Lemma~\ref{lem:ls}(a) there is $\rho\in\PGL(2,p)$ with $\rho(C\cup\{0,\infty\})\subseteq Q$, contradicting Lemma~\ref{lem:weil}. So $U$ is a line, and $f$ is affine. \qed
+
+\begin{remark}\label{rem:strong}
+The same argument gives a slightly stronger statement: \emph{if $f-c\,\id$ is a permutation for every $c$ in a coset $tC$ and for one further value $s\notin tC$, then $f$ is affine.} After replacing $f$ by $t^{-1}f$, at least $h+2$ directions, namely $C$, $s/t$ and $\infty$, are not determined, and in the Lovász--Schrijver case $\rho(C\cup\{\infty\})\subseteq Q$. Now $a,c\ne0$ in $\rho(z)=(az+b)/(cz+d)$ since $\rho(\infty)\in Q$; the sum $\sum_w\eta(F(w))$ is at least $p-2$ (only the term $w=0$ may differ from $1$), and $F$ is not a constant times a square and has at most $6$ distinct roots, so $p-2\le5\sqrt p$, i.e.\ $p\le27$. The search finds no such $\rho$ for $p=13,19$; for $p=7$ already $N\le4<(p+3)/2$.
+\end{remark}
+
+\begin{remark}\label{rem:computation}
+Independently of Theorem~\ref{thm:directions}, an exhaustive search (\texttt{code/missing-slopes-search.cpp}) lists all $f$ with $f(0)=0$ such that $f-c\,\id$ is a permutation for all $c\in C_e\cup\{0\}$, where $C_e$ is the subgroup of index $e$. For $e=3$ and all $p\equiv1\pmod 3$ with $p\le79$, for $e=4$ with $p\le41$, and for $e=5$ with $p\le31$, only the $(p-1)-(p-1)/e$ linear solutions exist. For $e=6$ there are non-affine solutions for $p=13$ and $p=19$, so index $3$ cannot be replaced by index $6$ in Theorem~\ref{thm:function}.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:plane}}\label{sec:plane}
+
+Let $T$ be the group of $(P,\ell)$-elations, of order $p$, and fix a generator $\sigma$. Call the $p$ lines through $P$ other than $\ell$ \emph{vertical}, and let $X$ be the set of vertical lines. The line $B$ meets every vertical line $v$ in an affine point $B\cap v$ (affine means not on $\ell$), and $T$ acts regularly on the $p$ affine points of $v$. So every affine point is $\sigma^y(B\cap v)$ for a unique pair $(v,y)\in X\times\F_p$; we write it as $(v,y)$. Then $\sigma(v,y)=(v,y+1)$.
+
+A line $L\ne\ell$ not through $P$ meets each vertical line in one affine point, so its affine points are $\{(v,\varphi(v)):v\in X\}$ for a function $\varphi\colon X\to\F_p$, and $\sigma^t(L)$ corresponds to $\varphi+t$. As $\sigma$ fixes $\ell$ pointwise, the $p$ lines $\sigma^t(L)$ pass through the same point $L\cap\ell$, so they are all the lines $\ne\ell$ through that point. Fix $v_0\in X$. For each of the $p$ points of $\ell\setminus\{P\}$ choose the line through it with $\varphi(v_0)=0$; this gives $p$ functions $\varphi_0,\dots,\varphi_{p-1}$, with $\varphi_0=0$ for the line $B$. Two lines through different points of $\ell\setminus\{P\}$ meet in exactly one affine point, so $\varphi_i-\varphi_j+t$ has exactly one zero for each $t$: \emph{$\varphi_i-\varphi_j$ is a bijection $X\to\F_p$ for $i\ne j$.} Using the bijection $\varphi_1$ we identify $X$ with $\F_p$; then $\varphi_1=\id$, $v_0=0$, and every $\varphi_i$ is a function $\F_p\to\F_p$ with $\varphi_i(0)=0$. Let $\mathcal F=\{\varphi_0,\dots,\varphi_{p-1}\}$.
+
+Let $g\in H$. It fixes $P$ and $\ell$ (a line through the centre), so it normalizes $T$: $g\sigma g^{-1}=\sigma^{\chi(g)}$ with $\chi(g)\in\F_p^*$. It fixes every vertical line (a line through $P$) and every point of $B$, so
+\[g(v,y)=g\sigma^y(B\cap v)=\sigma^{\chi(g)y}\,g(B\cap v)=(v,\chi(g)y).\]
+Thus $\chi\colon H\to\F_p^*$ is a homomorphism; it is injective, since $\chi(g)=1$ means that $g$ fixes all affine points. So $C=\chi(H)\le\F_p^*$ has order $|H|$, which divides $p-1$. The collineation $g$ maps the line of $\varphi$ to the line of $\chi(g)\varphi$, and $\chi(g)\varphi(0)=0$; hence $\mathcal F$ is closed under multiplication by $C$, and $c\,\id\in\mathcal F$ for all $c\in C$.
+
+Now let $\varphi\in\mathcal F$ with $\varphi\notin\{0\}\cup C\,\id$. Then $\varphi=\varphi-0$ and $\varphi-c\,\id$, $c\in C$, are bijections. If $|H|=(p-1)/3$, Theorem~\ref{thm:function} shows that $\varphi$ is linear. If $|H|\in\{p-1,\frac{p-1}2\}$, the graph of $\varphi$ determines at most $p+1-(|H|+2)\le\frac{p-1}2<\frac{p+3}2$ directions, so it is a line by Theorem~\ref{thm:directions}(a), and again $\varphi$ is linear. So all $p$ functions in $\mathcal F$ are linear, with distinct slopes, and $\mathcal F=\{x\mapsto ax: a\in\F_p\}$. In the coordinates $(x,y)\in\F_p^2$ the affine lines of $\Pi\setminus\ell$ are $x=\text{const}$ and $y=ax+t$, which is $\AG(2,p)$. Hence $\Pi\cong\mathrm{PG}(2,p)$. \qed
+
+\begin{proof}[Proof of Corollary~\ref{cor:ortho}]
+Let $A$ be the set of $c\notin\{0,1\}$ such that $x\mapsto cx$ is orthogonal to $\theta$, $|A|\ge(p-4)/3$. The graph of $\theta$ does not determine $\infty$, $0$, $1$ or any $c\in A$, so it determines at most $p-2-|A|\le\frac{2(p-1)}3$ directions. By Theorem~\ref{thm:directions} it is a line or affinely equivalent to the graph of $x\eta(x)$; in the second case Lemma~\ref{lem:ls}(b) gives $\theta(x)=\psi(x-u)+v$, and $\psi$ is a quadratic orthomorphism since translation does not change the determined directions.
+\end{proof}
+
+\section{Related work}
+
+Whether every projective plane of prime order is Desarguesian is open. A $(P,\ell)$-transitive plane of prime order $p$ is the same as a family of $p$ functions $\F_p\to\F_p$ with bijective pairwise differences, i.e.\ a Butson Hadamard matrix $BH(p,p)$ with entries $p$-th roots of unity; by Hirasaka, Kim and Mizoguchi~\cite{HKM15} these are unique for $p\le17$, so such planes of order $p\le17$ are Desarguesian. If in addition the plane has a collineation group of order $p^2$ containing the $(P,\ell)$-elations and acting regularly on the affine points, it comes from a planar function on $\F_p$, and planar functions on $\F_p$ are quadratic by Gluck~\cite{Gl90}, Rónyai and Szőnyi~\cite{RS89} and Hiramine~\cite{Hi89}; so such planes are Desarguesian. Theorem~\ref{thm:plane} replaces this extra group of order $p$ by a group of homologies of order $(p-1)/3$.
+
+The cases $|H|=p-1$ and $|H|=(p-1)/2$ are~\cite[Theorem~9]{Os57} and~\cite{Ev89}; Pott~\cite{Po93} treated the second via Rédei's theorem, which is the argument used above for these cases. In the language of orthomorphisms~\cite{Ev92,Ev18}, Theorem~\ref{thm:function} says: \emph{if $S$ is a set of permutations of $\F_p$ fixing $0$, containing $\id$ and closed under multiplication by the subgroup $C$ of index $3$, and the difference of any two distinct members of $S$ is a permutation, then $S$ consists of linear maps} (apply Theorem~\ref{thm:function} to each $\varphi\in S$ with $\varphi\notin C\,\id$). Evans asked which orthomorphisms can be orthogonal to a non-linear cyclotomic orthomorphism of index $e$, $1<e<p-1$~\cite[Problem~27]{Ev92}, as quoted in~\cite{FW17}; Corollary~\ref{cor:ortho} is a statement of the same kind, from the side of the linear orthomorphisms.
+
+We found no earlier use of Gács's theorem~\cite{Ga03} for homologies or orthomorphisms, but the step is short and may be known. For $e\ge4$ the same argument would need a directions theorem of the form ``$N\le(1-\frac1e)(p-1)$ implies that $U$ is a line or of a known type''; beyond $\frac{2(p-1)}3+1$ no such classification is known, and Megyesi's examples show that new types appear there.
+
+{\small\begin{thebibliography}{99}
+\bibitem{DB14} J.~De~Beule, \emph{Direction problems in affine spaces}, in: Galois Geometries and Applications, Springer, 2014; arXiv:1409.6960.
+\bibitem{Ev89} A.~B.~Evans, \emph{On planes of prime order with translations and homologies}, J.\ Geom.\ 34 (1989), 36--41.
+\bibitem{Ev92} A.~B.~Evans, \emph{Orthomorphism Graphs of Groups}, Lecture Notes in Math.\ 1535, Springer, 1992.
+\bibitem{Ev18} A.~B.~Evans, \emph{Orthogonal Latin Squares Based on Groups}, Developments in Mathematics 57, Springer, 2018.
+\bibitem{FW17} D.~Fear and I.~M.~Wanless, \emph{Existence results for cyclotomic orthomorphisms}, J.\ Algebraic Combin.\ 46 (2017), 1--14; arXiv:2101.00859.
+\bibitem{Ga03} A.~Gács, \emph{On a generalization of Rédei's theorem}, Combinatorica 23 (2003), 585--598.
+\bibitem{GLS08} A.~Gács, L.~Lovász and T.~Szőnyi, \emph{Directions in $\AG(2,p^2)$}, Innov.\ Incidence Geom.\ 6--7 (2007/08), 189--201.
+\bibitem{Gl90} D.~Gluck, \emph{A note on permutation polynomials and finite geometries}, Discrete Math.\ 80 (1990), 97--100.
+\bibitem{Hi89} Y.~Hiramine, \emph{A conjecture on affine planes of prime order}, J.\ Combin.\ Theory Ser.\ A 52 (1989), 44--50.
+\bibitem{HKM15} M.~Hirasaka, K.-T.~Kim and Y.~Mizoguchi, \emph{Uniqueness of Butson Hadamard matrices of small degrees}, J.\ Discrete Algorithms 34 (2015), 70--77; arXiv:1402.6807.
+\bibitem{LN97} R.~Lidl and H.~Niederreiter, \emph{Finite Fields}, 2nd ed., Cambridge University Press, 1997.
+\bibitem{LS81} L.~Lovász and A.~Schrijver, \emph{Remarks on a theorem of Rédei}, Studia Sci.\ Math.\ Hungar.\ 16 (1981), 449--454.
+\bibitem{Os57} T.~G.~Ostrom, \emph{Transitivities in projective planes}, Canad.\ J.\ Math.\ 9 (1957), 389--399; correction, ibid.\ 10 (1958), 507--512.
+\bibitem{Po93} A.~Pott, \emph{Maximal difference matrices of order $q$}, J.\ Combin.\ Des.\ 1 (1993), 171--176.
+\bibitem{Re70} L.~Rédei, \emph{Lückenhafte Polynome über endlichen Körpern}, Birkhäuser, Basel, 1970.
+\bibitem{RS89} L.~Rónyai and T.~Szőnyi, \emph{Planar functions over finite fields}, Combinatorica 9 (1989), 315--320.
+\end{thebibliography}}
+\end{document}
