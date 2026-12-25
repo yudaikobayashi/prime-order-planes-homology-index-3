@@ -11,19 +11,24 @@ for every c ∈ C ∪ {0}, then f is affine.
 is affine or a translate of a quadratic orthomorphism. Fear and Wanless's near-linear orthomorphisms of index 3 are orthogonal
 to (p−10)/3 linear ones, so this is within one of best possible.
 
-Paper: [`paper/main.pdf`](paper/main.pdf) (4 pages).
+Paper: [`paper/main.pdf`](paper/main.pdf) (5 pages).
 
 > Most derivations and programs were made by AI (Claude, Anthropic) under the author's direction. Not peer reviewed.
 
 ## Relation to known results
 
 - |H| = p−1: Ostrom, Canad. J. Math. 9 (1957), Theorem 9.
-- |H| = (p−1)/2: A. B. Evans, J. Geom. 34 (1989) 36–41; via Rédei's theorem also in Pott, J. Combin. Des. 1 (1993).
-  In the argument here both cases follow from the Rédei–Megyesi theorem alone.
-- |H| = (p−1)/3 is new as far as we know. The proof uses three known results on the directions determined by p points of AG(2,p):
+- |H| = (p−1)/2: A. B. Evans, J. Geom. 34 (1989) 36–41 (stated there, according to the zbMATH review, in the dual form: translations and a homology of
+  order (p−1)/2 with axis ℓ_∞); via Rédei's theorem also in Pott, J. Combin. Des. 1 (1993).
+  In the argument here both cases follow from the Rédei–Megyesi theorem alone. Versions of that theorem for functions are in Stothers,
+  Glasgow Math. J. 32 (1990) 165–171 (with the case of equality, as in Lovász–Schrijver), and R. J. Evans–Greene–Niederreiter,
+  Michigan Math. J. 39 (1992) 405–413 (we saw only the zbMATH reviews of these two).
+- |H| = (p−1)/3: we did not find this case in the literature we searched (zbMATH Open, the titles of papers citing Evans 1989, the
+  reference lists of Chapters 9 and 10 of Evans's 2018 book *Orthogonal Latin Squares Based on Groups*). The texts of Evans 1989,
+  Pott 1993, Gács 2003 and the 2018 book were not available to us. The proof uses three known results on the directions determined by p points of AG(2,p):
   Rédei–Megyesi (a non-line determines at least (p+3)/2 directions), Lovász–Schrijver (equality only for the graph of x^((p+1)/2)),
   and Gács, Combinatorica 23 (2003) (otherwise at least 2(p−1)/3 + 1 directions when p ≡ 1 mod 3).
-  The new step is to exclude the Lovász–Schrijver example, which is done with the Weil bound for p > 25 and by computer for p = 7, 13, 19.
+  The step beyond these is to exclude the Lovász–Schrijver example, which is done with the Weil bound for p > 25 and by computer for p = 7, 13, 19.
 - The statement of Gács's theorem was checked through the abstract of his paper, Gács–Lovász–Szőnyi (2008) Result 1.2(ii)
   and De Beule's survey (arXiv:1409.6960) Theorem 2.4; the full text of the 2003 paper was not available to us.
 - We found no earlier application of Gács's theorem to homologies or orthomorphisms; the literature search did not include MathSciNet,
