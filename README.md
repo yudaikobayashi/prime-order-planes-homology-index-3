@@ -8,8 +8,10 @@ The dual statement holds as well (translations in one direction and dilatations 
 for every c ∈ C ∪ {0}, then f is affine.
 
 **Corollary 3.** For p ≡ 1 (mod 3), an orthomorphism of F_p that is orthogonal to at least (p−4)/3 linear orthomorphisms
-is affine or a translate of a quadratic orthomorphism. Fear and Wanless's near-linear orthomorphisms of index 3 are orthogonal
-to (p−10)/3 linear ones, so this is within one of best possible.
+is affine or a translate of a quadratic orthomorphism. Examples orthogonal to exactly (p−10)/3 linear
+orthomorphisms (p ≥ 13) come from a construction of Stothers (1990, p. 169, with h = 3), so this is within one of best possible. (Stothers
+counts the λ for which f(x) + λx is a permutation; the translation into orthomorphisms is ours.) Fear and Wanless (2017) study such
+examples as near-linear orthomorphisms of index 3.
 
 Paper: [`paper/main.pdf`](paper/main.pdf) (5 pages).
 
@@ -22,7 +24,7 @@ Paper: [`paper/main.pdf`](paper/main.pdf) (5 pages).
   order (p−1)/2 with axis ℓ_∞); via Rédei's theorem also in Pott, J. Combin. Des. 1 (1993).
   In the argument here both cases follow from the Rédei–Megyesi theorem alone. Versions of that theorem for functions are in Stothers,
   Glasgow Math. J. 32 (1990) 165–171 (with the case of equality, as in Lovász–Schrijver), and R. J. Evans–Greene–Niederreiter,
-  Michigan Math. J. 39 (1992) 405–413 (we saw only the zbMATH reviews of these two).
+  Michigan Math. J. 39 (1992) 405–413 (Stothers, Theorems 2 and 3; Evans–Greene–Niederreiter, Theorem 1; both read, neither treats index 3).
 - |H| = (p−1)/3: we did not find this case in the literature we searched (zbMATH Open, the titles of papers citing Evans 1989, the
   reference lists of Chapters 9 and 10 of Evans's 2018 book *Orthogonal Latin Squares Based on Groups*). The texts of Evans 1989,
   Pott 1993, Gács 2003 and the 2018 book were not available to us. The proof uses three known results on the directions determined by p points of AG(2,p):
